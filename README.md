@@ -252,52 +252,6 @@ pytest -k "concurrent" -v
 
 All **34 tests pass** (20 validation unit tests + 14 transaction service integration tests) with **83% code coverage**.
 
-### Test Execution Output
-```
-============================= test session starts =============================
-platform win32 -- Python 3.12.0, pytest-9.2.0, pluggy-1.7.0
-configfile: pytest.ini
-plugins: anyio-4.12.1, Faker-40.63.0, cov-7.1.0
-collecting ... collected 34 items
-
-tests/test_transaction_service.py::TestTransactionService::test_create_simple_transaction PASSED
-tests/test_transaction_service.py::TestTransactionService::test_create_multi_entry_transaction PASSED
-tests/test_transaction_service.py::TestTransactionService::test_reject_unbalanced_transaction PASSED
-tests/test_transaction_service.py::TestTransactionService::test_reject_duplicate_account_in_debits PASSED
-tests/test_transaction_service.py::TestTransactionService::test_reject_account_in_both_debits_and_credits PASSED
-tests/test_transaction_service.py::TestTransactionService::test_reject_overdraft_on_asset_account PASSED
-tests/test_transaction_service.py::TestTransactionService::test_allow_negative_on_liability_account PASSED
-tests/test_transaction_service.py::TestTransactionService::test_allow_negative_on_equity_account PASSED
-tests/test_transaction_service.py::TestTransactionService::test_atomic_rollback_on_error PASSED
-tests/test_transaction_service.py::TestBalanceReplay::test_balance_replay_multiple_events PASSED
-tests/test_transaction_service.py::TestBalanceReplay::test_point_in_time_query PASSED
-tests/test_transaction_service.py::TestAuditTrail::test_audit_trail_shows_running_balance PASSED
-tests/test_transaction_service.py::TestAuditTrail::test_audit_endpoint_integration PASSED
-tests/test_transaction_service.py::TestConcurrentTransfers::test_sequential_transfers_respect_overdraft_protection PASSED
-tests/test_validation.py::TestSumFunctions::test_sum_debits PASSED
-tests/test_validation.py::TestSumFunctions::test_sum_credits PASSED
-tests/test_validation.py::TestSumFunctions::test_sum_empty PASSED
-tests/test_validation.py::TestValidateBalanced::test_balanced_transaction PASSED
-tests/test_validation.py::TestValidateBalanced::test_unbalanced_transaction PASSED
-tests/test_validation.py::TestValidateBalanced::test_multiple_entries_balanced PASSED
-tests/test_validation.py::TestValidateNoDuplicateAccounts::test_no_duplicates PASSED
-tests/test_validation.py::TestValidateNoDuplicateAccounts::test_duplicate_in_debits PASSED
-tests/test_validation.py::TestValidateNoDuplicateAccounts::test_duplicate_in_credits PASSED
-tests/test_validation.py::TestValidateNoDuplicateAccounts::test_account_in_both_debits_and_credits PASSED
-tests/test_validation.py::TestValidateOverdraft::test_asset_account_debit_increases_balance PASSED
-tests/test_validation.py::TestValidateOverdraft::test_asset_account_credit_decreases_balance PASSED
-tests/test_validation.py::TestValidateOverdraft::test_asset_account_credit_ok_if_sufficient_balance PASSED
-tests/test_validation.py::TestValidateOverdraft::test_liability_account_credit_increases_balance PASSED
-tests/test_validation.py::TestValidateOverdraft::test_liability_account_debit_decreases_balance PASSED
-tests/test_validation.py::TestValidateOverdraft::test_equity_account_behavior PASSED
-tests/test_validation.py::TestValidateOverdraft::test_revenue_account_behavior PASSED
-tests/test_validation.py::TestValidateOverdraft::test_expense_account_behavior PASSED
-tests/test_validation.py::TestValidateAllAccountsExist::test_all_exist PASSED
-tests/test_validation.py::TestValidateAllAccountsExist::test_missing_accounts PASSED
-
-======================= 34 passed, 7 warnings in 0.32s ========================
-```
-
 ### Coverage Report
 ```
 Name                          Stmts   Miss  Cover   Missing
